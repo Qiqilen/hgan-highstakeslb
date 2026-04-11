@@ -18,6 +18,7 @@ extern pros::Rotation vertical_rotation_sensor;
 extern lemlib::TrackingWheel horizontal_tracking_wheel;
 extern lemlib::TrackingWheel vertical_tracking_wheel;
 
+//drivetrain stuff
 extern lemlib::Drivetrain drivetrain;
 extern lemlib::ControllerSettings lateral_controller;
 extern lemlib::ControllerSettings angular_controller;

@@ -1,5 +1,6 @@
 #include "drivecode/intake.h"
 #include "drivecode/objects.h"
+#include "pros/rtos.hpp"
 
 pros::Motor intake_motor(0);
 
@@ -15,6 +16,8 @@ void update_intake_motor() {
             intake_motor.move_voltage(12000);
             break;
     }
+
+    pros::delay(10);
 };
 
 void change_intake_state() {

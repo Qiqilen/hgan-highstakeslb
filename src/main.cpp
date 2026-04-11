@@ -1,5 +1,8 @@
 #include "main.h"
 #include "drivecode/objects.h"
+#include "drivecode/intake.h"
+#include "drivecode/ladybrown.h"
+#include "pros/rtos.hpp"
 
 /**
  * A callback function for LLEMU's center button.
@@ -28,6 +31,9 @@ void initialize() {
 	pros::lcd::set_text(1, "Hello PROS User!");
 
 	pros::lcd::register_btn1_cb(on_center_button);
+
+	pros::Task intake_task(update_intake_motor, "Update Intake");
+	pros::Task ladybrown_task(move_ladybrown, "Update Ladybrown");
 }
 
 /**
@@ -80,6 +86,9 @@ void opcontrol() {
 		int turn = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
 		chassis.arcade(throttle, turn);
+
+		change_intake_state();
+		update_lb_state();
 
 		pros::delay(10);
 	}
