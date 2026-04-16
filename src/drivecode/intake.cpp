@@ -1,5 +1,6 @@
 #include "drivecode/intake.h"
 #include "drivecode/objects.h"
+#include "pros/misc.h"
 #include "pros/rtos.hpp"
 
 pros::Motor intake_motor(0);
@@ -21,7 +22,7 @@ void update_intake_motor() {
 };
 
 void change_intake_state() {
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)){
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
         if (!intake_pressed){
             intake_pressed = true;
             if (transport_state == 0){

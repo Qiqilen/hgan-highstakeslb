@@ -2,7 +2,8 @@
 #include "drivecode/objects.h"
 #include "drivecode/intake.h"
 #include "drivecode/ladybrown.h"
-#include "pros/rtos.hpp"
+#include "drivecode/colorsort.h"
+#include "drivecode/pistons.h"
 
 /**
  * A callback function for LLEMU's center button.
@@ -32,8 +33,11 @@ void initialize() {
 
 	pros::lcd::register_btn1_cb(on_center_button);
 
+	//All PROS tasks are here
 	pros::Task intake_task(update_intake_motor, "Update Intake");
 	pros::Task ladybrown_task(move_ladybrown, "Update Ladybrown");
+	pros::Task color_sorter_task(color_sorter, "Update Color Sorter");
+	pros::Task piston_task(update_pistons, "Update Pistons");
 }
 
 /**
@@ -89,6 +93,9 @@ void opcontrol() {
 
 		change_intake_state();
 		update_lb_state();
+		update_color_sorter();
+		move_clamp();
+		move_doinker();
 
 		pros::delay(10);
 	}
