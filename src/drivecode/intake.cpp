@@ -11,9 +11,11 @@ bool intake_pressed = false;
 void update_intake_motor() {
     switch (transport_state){
         case 0:
+            //stop intake
             intake_motor.move_voltage(0);
             break;
         case 1:
+            //intake stuff into bot
             intake_motor.move_voltage(12000);
             break;
     }
